@@ -35,9 +35,8 @@ Certifique-se de ter instalado:
 
 ```bash
 git clone <URL_DO_REPOSITORIO_PRIVADO>
+
 cd <NOME_DA_PASTA_DO_PROJETO>
-2. Configure e Rode o Backend (.NET)
-Abra um terminal e navegue até a pasta da API:
 ```
 ###2. Configure e Rode o Backend (.NET)
 Abra um terminal e navegue até a pasta da API:
