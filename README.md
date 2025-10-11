@@ -38,7 +38,7 @@ git clone <URL_DO_REPOSITORIO_PRIVADO>
 
 cd <NOME_DA_PASTA_DO_PROJETO>
 ```
-###2. Configure e Rode o Backend (.NET)
+### 2. Configure e Rode o Backend (.NET)
 Abra um terminal e navegue até a pasta da API:
 
 ```bash
@@ -47,7 +47,7 @@ dotnet run
 ```
 O servidor será iniciado e estará escutando em http://localhost:5080. Mantenha este terminal em execução.
 
-###3. Configure e Rode o Frontend (React)
+### 3. Configure e Rode o Frontend (React)
 Abra um novo terminal e navegue até a pasta da interface do usuário:
 
 ```bash
