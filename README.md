@@ -34,22 +34,24 @@ Certifique-se de ter instalado:
 ### 1. Clone o Repositório
 
 ```bash
-git clone <URL_DO_SEU_REPOSITORIO_PRIVADO>
+git clone <URL_DO_REPOSITORIO_PRIVADO>
 cd <NOME_DA_PASTA_DO_PROJETO>
 2. Configure e Rode o Backend (.NET)
 Abra um terminal e navegue até a pasta da API:
+```
+###2. Configure e Rode o Backend (.NET)
+Abra um terminal e navegue até a pasta da API:
 
-Bash
-
+```bash
 cd backend/Dti.GuessTheNumber.Api
 dotnet run
+```
 O servidor será iniciado e estará escutando em http://localhost:5080. Mantenha este terminal em execução.
 
-3. Configure e Rode o Frontend (React)
+###3. Configure e Rode o Frontend (React)
 Abra um novo terminal e navegue até a pasta da interface do usuário:
 
-Bash
-
+```bash
 cd frontend/guessing-game-ui
 
 # Instale as dependências (apenas na primeira vez)
@@ -57,17 +59,18 @@ npm install
 
 # Inicie a aplicação
 npm start
+```
 A aplicação abrirá automaticamente no seu navegador no endereço http://localhost:3000.
 
 📐 Decisões de Projeto e Arquitetura
 🔙 Backend (.NET)
-API RESTful: A API foi projetada com endpoints claros (/api/game/start, /api/game/guess) utilizando verbos HTTP apropriados (POST) e status codes semânticos (200 OK, 400 Bad Request).
+API RESTful: A API foi projetada com endpoints claros (/api/game/start, /api/game/guess) utilizando verbos HTTP apropriados (POST) e status codes semânticos (200 OK, 400 Bad Request), atendendo aos critérios bônus.
 
 Separação de Responsabilidades (SoC):
 
 Controllers: Responsáveis unicamente por gerenciar o ciclo da requisição HTTP.
 
-Services: Contêm toda a lógica de negócio principal do jogo.
+Services: Contêm toda a lógica de negócio principal do jogo, mantendo os controllers limpos.
 
 DTOs: Garantem contratos de dados seguros e bem definidos entre o frontend e o backend.
 
@@ -78,7 +81,7 @@ Componentização: A interface foi dividida em componentes (StartScreen, GameScr
 
 Gerenciamento de Estado: Foi utilizado o hook useState para estados locais e useEffect para a lógica da animação, sendo uma abordagem eficiente para a complexidade da aplicação.
 
-Comunicação com a API: Axios foi utilizado para as requisições HTTP, com uma instância base configurada (baseURL) para centralizar e simplificar as chamadas ao backend.
+HTML Semântico: A estrutura JSX foi construída utilizando tags semânticas (main, section, form, label) para garantir acessibilidade e boas práticas.
 
 🤔 Premissas Assumidas
 Jogo Single-Player: A aplicação foi pensada para um único jogador por vez. O estado do jogo é mantido em memória no backend.
@@ -88,14 +91,12 @@ Sem Persistência de Dados: O estado do jogo é volátil. Reiniciar o backend re
 Ambiente Local: As configurações de CORS e URLs são voltadas para um ambiente de desenvolvimento (localhost).
 
 🤖 Uso de Inteligência Artificial
-Durante o desenvolvimento, utilizei o Google Gemini como ferramenta de IA auxiliar para as seguintes tarefas:
+Para a construção deste projeto, utilizei uma ferramenta de IA generativa (Google Gemini) como assistente de programação. O uso se concentrou nas seguintes áreas:
 
-Planejamento: Ajuda na definição da arquitetura e na estruturação inicial do projeto.
+Brainstorming e Estruturação: Ajuda na definição da arquitetura inicial do projeto, como a separação em camadas no backend e a componentização no frontend.
 
-Geração de Código (Boilerplate): Criação de código inicial e repetitivo para componentes e controllers.
+Depuração e Resolução de Problemas: Assistência na identificação e correção de erros comuns, como problemas de CORS, configuração de dependências (package.json) e caminhos de importação.
 
-Depuração: Auxílio na resolução de problemas de CORS, dependências (package.json), caminhos de importação e erros de compilação.
+Explicação de Conceitos: Esclarecimento de dúvidas sobre as melhores práticas, como o uso de serviços Singleton em .NET e o gerenciamento de estado em React.
 
-Apoio Conceitual: Explicações sobre melhores práticas em .NET e React.
-
-Documentação: Refinamento e estruturação deste arquivo README.md.
+Documentação: Geração deste arquivo README.md com base nas funcionalidades implementadas e decisões tomadas.
