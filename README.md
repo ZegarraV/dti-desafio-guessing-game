@@ -61,8 +61,9 @@ npm start
 ```
 A aplicação abrirá automaticamente no seu navegador no endereço http://localhost:3000.
 
-📐 Decisões de Projeto e Arquitetura
-🔙 Backend (.NET)
+### 📐 Decisões de Projeto e Arquitetura
+
+## 🔙 Backend (.NET)
 API RESTful: A API foi projetada com endpoints claros (/api/game/start, /api/game/guess) utilizando verbos HTTP apropriados (POST) e status codes semânticos (200 OK, 400 Bad Request), atendendo aos critérios bônus.
 
 Separação de Responsabilidades (SoC):
@@ -75,21 +76,51 @@ DTOs: Garantem contratos de dados seguros e bem definidos entre o frontend e o b
 
 Injeção de Dependência (DI): O GameService foi registrado como Singleton, garantindo que a mesma instância (e o mesmo número secreto) seja mantida durante toda a partida de um usuário.
 
-🔜 Frontend (React)
+## 🔜 Frontend (React)
 Componentização: A interface foi dividida em componentes (StartScreen, GameScreen) para facilitar a manutenção, o reuso e a legibilidade do código.
 
 Gerenciamento de Estado: Foi utilizado o hook useState para estados locais e useEffect para a lógica da animação, sendo uma abordagem eficiente para a complexidade da aplicação.
 
 HTML Semântico: A estrutura JSX foi construída utilizando tags semânticas (main, section, form, label) para garantir acessibilidade e boas práticas.
 
-🤔 Premissas Assumidas
+📂 Estrutura do Projeto
+A estrutura de pastas foi organizada para separar claramente as responsabilidades do backend e do frontend.
+```bash
+dti-desafio-guessing-game/
+├── backend/
+│   └── Dti.GuessTheNumber.Api/
+│       ├── Controllers/          # Controladores da API (entrada de requisições)
+│       │   └── GameController.cs
+│       ├── Services/               # Lógica de negócio do jogo
+│       │   ├── IGameService.cs
+│       │   └── GameService.cs
+│       ├── Dtos/                   # Contratos de dados (Data Transfer Objects)
+│       │   ├── GuessRequestDto.cs
+│       │   └── GuessResponseDto.cs
+│       ├── Properties/
+│       ├── Dti.GuessTheNumber.Api.csproj # Arquivo do projeto .NET
+│       └── Program.cs              # Configuração e inicialização da API
+├── frontend/
+│   └── guessing-game-ui/
+│       ├── public/                 # Arquivos estáticos (HTML, ícones)
+│       └── src/                    # Código-fonte do React
+│           ├── components/         # Componentes reutilizáveis
+│           │   ├── GameScreen/
+│           │   └── StartScreen/
+│           ├── App.js              # Componente raiz que gerencia as telas
+│           └── index.js            # Ponto de entrada da aplicação React
+│       ├── package.json            # Dependências e scripts do frontend
+│       └── .gitignore
+└── README.md                       # Esta documentação
+```
+### 🤔 Premissas Assumidas
 Jogo Single-Player: A aplicação foi pensada para um único jogador por vez. O estado do jogo é mantido em memória no backend.
 
 Sem Persistência de Dados: O estado do jogo é volátil. Reiniciar o backend reinicia o jogo, o que é adequado para o escopo do desafio.
 
 Ambiente Local: As configurações de CORS e URLs são voltadas para um ambiente de desenvolvimento (localhost).
 
-🤖 Uso de Inteligência Artificial
+### 🤖 Uso de Inteligência Artificial
 Para a construção deste projeto, utilizei uma ferramenta de IA generativa (Google Gemini) como assistente de programação. O uso se concentrou nas seguintes áreas:
 
 Brainstorming e Estruturação: Ajuda na definição da arquitetura inicial do projeto, como a separação em camadas no backend e a componentização no frontend.
