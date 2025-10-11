@@ -55,8 +55,6 @@ cd <NOME_DA_PASTA_DO_PROJETO>
 2. Execute o Backend (.NET):
 Abra um terminal e navegue até a pasta da API:
 
-bash
-Copiar código
 cd backend/Dti.GuessTheNumber.Api
 dotnet run
 O servidor backend iniciará e estará escutando em:
@@ -65,8 +63,6 @@ O servidor backend iniciará e estará escutando em:
 3. Execute o Frontend (React):
 Abra um novo terminal e navegue até a pasta do frontend:
 
-bash
-Copiar código
 cd frontend/guessing-game-ui
 npm install
 npm start
